@@ -15,7 +15,6 @@ Sarea of Sealed Wing is "Museum".
 
 to say ResolveEvent Sealed Wing:
 	say "     Moving through the silent, high-ceilinged corridors of the museum, you come to a halt in front of a towering set of heavy double doors sealing off a side gallery. Someone has gone to considerable trouble to keep whatever is inside from getting out: padlocked steel chains are wrapped tightly around the brass handles with only a tiny bit of slack in the links, and a heavy wooden bench has been shoved sideways across the threshold as a makeshift barricade. Mounted beside the entrance, a polished brass plaque labels the gallery 'Modern Art.' Taped sloppily right beneath the sign is a crumpled scrap of paper covered in frantic handwriting: 'Do NOT open! Really, I mean it. Seriously, you don't want to go in there; it's not fun, it's not pretty, so just turn around and leave now, while you can! Signed- Val.'";
-	WaitLineBreak;
 	say "     [bold type]What do you want to do?[roman type][line break]";
 	let Sealed_Choices be a list of text;
 	add "Shove the bench aside and try cracking the doors open to peek inside." to Sealed_Choices;
