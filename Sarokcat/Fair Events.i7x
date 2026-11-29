@@ -14,8 +14,46 @@ ResolveFunction of Floating Balloons is "[ResolveEvent Floating Balloons]".
 Sarea of Floating Balloons is "Fair".
 
 to say ResolveEvent Floating Balloons:
-	say "     Wandering through the cheerful midway of the fair, you hear a strange squeaking noise nearby. Looking all around, you finally look up and notice a bundle of balloons floating by over some of the carnival shops. The sight makes you blink for a minute, as you could almost swear that one of the balloons was shaped like a naked woman, and it was gesturing for help. Taking a second look, you note the balloons have floated out of sight for now, though the strange sight stays with you as you wander around the fair itself.";
+	say "     Wandering along the bright, sun-faded midway of the fun fair, the eerie quiet of the abandoned booths is suddenly broken by a strange, rhythmic squeaking noise overhead. Scanning the carnival stalls for the source, you finally tilt your head back and spot a cluster of colorful balloons drifting lazily on the coastal breeze above the tent tops. The sight makes you blink twice in disbelief. Hovering right in the center of the bundle is a large, glossy balloon shaped unmistakably like a naked woman - her puffed-up, buoyant limbs waving stiffly for help as she bounces softly against the others, trailing a long, curling ribbon down toward the rooftops.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Balloon_Choices be a list of text;
+	add "Chase after the balloons and try to snag the dangling string." to Balloon_Choices;
+	add "Stay put and watch where the strange bundle drifts." to Balloon_Choices;
+	add "Ignore the weird sight and keep wandering the fair." to Balloon_Choices;
+	let Balloon_Choice be what the player chooses from Balloon_Choices;
+	if Balloon_Choice is:
+		-- "Chase after the balloons and try to snag the dangling string.":
+			LineBreak;
+			say "     Breaking into a jog down the cluttered midway, you keep your eyes locked on the sky as you weave past overturned popcorn carts and ring-toss tables. The trailing ribbon dips tantalizingly close to a striped booth awning, giving you a split second of hope that you might actually catch up - right before your foot catches on a thick, coiled power cable snaking across the asphalt. You sprawl forward onto the pavement in an ungraceful heap, knocking the wind out of your lungs without taking any real hurt. Sitting up and dusting off your palms, you look back toward the sky just in time to see the floating woman clear the booths... only for a broad shadow to sweep down across the midway.";
+			say "     Diving smoothly from the upper tracks of a nearby coaster, a sleek brown-and-cream hawkman intercepts the drifting cluster in midair. With a powerful sweep of his wide, spotted wings and a flash of sharp grey talons, the avian predator snatches the trailing cord effortlessly out of the sky. Tucking his broad, white-tipped tail to bank hard over the concession stands, he glides away toward the quieter rear edge of the fairgrounds, towing the frantically squeaking balloon woman bouncing along behind him like a freshly won carnival prize.";
+			Balloon_Hawkman_Follow;
+		-- "Stay put and watch where the strange bundle drifts.":
+			LineBreak;
+			say "     Deciding not to sprint blindly after floating balloons, you lean against a wooden prize booth and watch the surreal cluster drift higher above the carnival tents. Just as the buoyant, waving woman clears the roof of the nearby funhouse, a broad shadow cuts across the bright afternoon light. Dropping out of the sky from the high coaster tracks, a brown-and-cream hawkman swoops cleanly across the midway, his wide wings catching the breeze as his sharp grey talons pluck the trailing cord straight out of midair. With a triumphant, hooked-beak smirk, the feathered flyer banks hard toward the quieter rear edge of the fairgrounds, hauling the squeaking balloon woman bouncing along behind him like a giant carnival prize.";
+			Balloon_Hawkman_Follow;
+		-- "Ignore the weird sight and keep wandering the fair.":
+			LineBreak;
+			say "     Shaking your head at whatever strange nanite-warped attraction spawned a living balloon, you decide you have enough problems on the ground and keep walking down the midway without looking back.";
 	now Floating Balloons is resolved;
+
+to Balloon_Hawkman_Follow:
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Follow_Choices be a list of text;
+	add "Follow him to see what he does with her." to Follow_Choices;
+	add "Let the hawkman keep his buoyant prize and move on." to Follow_Choices;
+	let Follow_Choice be what the player chooses from Follow_Choices;
+	if Follow_Choice is:
+		-- "Follow him to see what he does with her.":
+			LineBreak;
+			say "     Curious to see how this plays out, you slip quietly between a pair of striped game tents and trace the hawkman's flight path toward an isolated service courtyard behind the big top. Peeking carefully around the edge of a supply trailer, you spot the avian on top of a delivery truck's roof, putting him and his prize safely out of reach, while leaving them open to be seen from all around. His cream neck ruff is puffed and his speckled brown chest is risking with excited breaths. A bright pink, tapered shaft is already sliding eagerly out from the pale feathers between his thighs. Rather than popping or tearing under his heavy, dark grey claws, the balloon woman's glossy form proves surprisingly sturdy - squishing and squeaking softly without leaving a single scratch as he pulls her down to his lap. Far from panicking, her rounded face wears a blissed-out expression as she bounces happily against his feathered thighs, letting out eager, muffled squeaks.";
+			say "     Crouched behind the trailer, you watch as the hawkman grips her buoyant waist, hoisting her up and slamming her down onto his thick, pink shaft with rapid, rhythmic strokes. He throws his hooked head back, letting out a series of triumphant, piercing screaks that echo across the empty courtyard. Beneath him, the balloon woman bounces frantically, her face locked in an ecstatic grin while she emits absurdly high-pitched, helium-warped moans and breathless pants with every thrust. As he finally hammers home and unloads his heavy load deep inside her, his load seems to shoot straight through her air-filled interior. Because her glossy form is semi-translucent, you can clearly see the pale white liquid splattering the inside of her balloon skin, painting lines and dribbles inside her as she squeaks in delighted overstimulation.";
+			WaitLineBreak;
+			say "     Leaving the noisy, squeaking pair to their rubbery fun, you slip quietly back out toward the main midway and continue exploring the fairgrounds.";
+		-- "Let the hawkman keep his buoyant prize and move on.":
+			LineBreak;
+			say "     Figuring that whatever the feathered predator plans to do with a giant inflatable toy is strictly his business, you leave the sky to him and head back toward the main fairgrounds.";
 
 Section 2 - Game crazy
 
@@ -29,7 +67,26 @@ ResolveFunction of Game Crazy is "[ResolveEvent Game Crazy]".
 Sarea of Game Crazy is "Fair".
 
 to say ResolveEvent Game Crazy:
-	say "     Wandering through the cheerful midway of the fair, you hear some shouting from nearby. Deciding to go take a look, you see what appears to be a young man frantically trying to win one of the fair games. You try to move closer and see what is going on, only to watch as the young man curses and throws down the little mallet, obviously frustrated with his failure. He glances around for a second, and tries to just grab one of the prizes and drag it out of the booth instead, and you watch in horrified fascination as his hands seem to sink into the giant stuffed dragon he tried to steal. The man screams and continues to curse, as his body seems to lengthen even as it shrinks, and before you know it he is hauled up into the booth by his stuck hands, and turns green and gold covered in plush dragon fur. By the time you reach the booth, the screaming has stopped and there are now two fancy plush dragons hanging in the prize area, as you stare at them you can swear one of them winked at you for a second. Shaking your head, you decide it's best not to touch anything you didn't win fairly in this crazy place.";
+	say "     As you wander through the bright, sun-faded midway of the fair, angry shouting suddenly cuts across the quiet rattle of spinning carnival banners. Past a row of shuttered food stalls, you spot a man in his twenties frantically working a classic high-striker game, sweat glistening on his brow as he slams a heavy wooden mallet onto the pad again and again. Each strike sends the metal puck racing up the tower, only for it to stop stubbornly short of the brass bell at the top. With a final, bitter curse, he hurls the mallet down onto the painted wooden counter. Glancing left and right to confirm no attendant is around, he decides to stop playing by the rules and just take what he wants.";
+	say "     Leaning across the booth's counter, he wraps both hands around the biggest prize hanging on the back rack - a huge, plush dragon stitched in bright emerald green and shimmering gold - and yanks hard. Instead of sliding off its hook, his fingers sink straight into the thick synthetic stuffing as though it were warm putty. A startled shout tears from his throat, quickly pitching into frantic swearing as the stuffed toy pulls taut around his wrists. Before your eyes, the plush giant hauls him straight off his feet, dragging the kicking, thrashing thief upward into the shadowed prize rack while a faint, synthetic sheen begins blooming across his forearms.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Game_Choices be a list of text;
+	add "Rush over and try to pull him free." to Game_Choices;
+	add "Stand back and watch what happens to him." to Game_Choices;
+	add "Leave the booth behind before whatever got him notices you." to Game_Choices;
+	let Game_Choice be what the player chooses from Game_Choices;
+	if Game_Choice is:
+		-- "Rush over and try to pull him free.":
+			LineBreak;
+			say "     Sprinting across the midway, you vault toward the booth and lunge to grab the trapped man by his belt and ankles. By the time your fingers close around his kicking boots, however, it is already far too late to haul him down. Beneath your palms, his jeans and sneakers suddenly melt away, his body shrinking and lengthening in bizarre harmony as a wave of plush emerald fur and metallic gold fabric sweeps rapidly down his legs. Your hands lose all purchase on the soft, stuffed material, dropping you back a step onto the gravel as his frantic cries cut off into dead silence.";
+			say "     Catching your breath beside the counter, you stare up at the prize hooks where the thief had been dangling seconds ago. Hanging cleanly side-by-side are now two identical, oversized green-and-gold stuffed dragons, swaying gently in the coastal breeze. As your gaze lingers on their shiny glass eyes, you could swear one of them slowly winks at you before freezing completely still. Shaking your head, you back cautiously away from the booth, deciding it is best not to touch anything you didn't win fairly in this crazy place.";
+		-- "Stand back and watch what happens to him.":
+			LineBreak;
+			say "     Keeping a safe distance beside a nearby popcorn cart, you fold your arms and watch the spectacle play out without risking your own skin. Suspended off the ground by his trapped wrists, the man screams and curses wildly as the booth drags him closer to the prize hooks. His limbs simultaneously stretch and compress right in front of your eyes, human flesh vanishing beneath a swift tide of plush green fur and shimmering gold fabric until his thrashing abruptly stops. Now, two oversized green-and-gold stuffed dragons hang peacefully side-by-side from the rack. As you stare at their glassy eyes, you could almost swear one gives you a wink before going completely rigid. Shaking your head, you turn away, making a quiet note never to steal from a carnival booth in this place.";
+		-- "Leave the booth behind before whatever got him notices you.":
+			LineBreak;
+			say "     Deciding you have zero interest in sticking around to find out what kind of cursed carnival trick is eating the guy, you immediately turn on your heel and walk briskly away. Behind you, the muffled shouting and thrashing rapidly give way to an abrupt, eerie silence, though you don't bother looking back over your shoulder. By the time you round the corner past a faded funhouse tent, you figure whatever happened at that booth is a harsh reminder to keep your hands to yourself around the fairgrounds.";
 	now Game Crazy is resolved;
 
 Section 3 - fair food cart
@@ -44,9 +101,23 @@ ResolveFunction of Fair Food Cart is "[ResolveEvent Fair Food Cart]".
 Sarea of Fair Food Cart is "Fair".
 
 to say ResolveEvent Fair Food Cart:
-	say "     Wandering through the cheerful midway of the fair, you come across one of the fair food carts that seems to still be dispensing popcorn and fair food. Feeling slightly ambiguous about taking anything in this crazy place, you try some of the food, and when nothing bad seems to happen, take some of it with you. What is a fair without some fair food after all?";
-	ItemGain food by 1;
-	now fair food cart is resolved;
+	say "     As you stroll down the sun-faded midway of the fun fair, an unexpectedly delicious scent cuts straight through the coastal air - warm melted butter, sea salt, and freshly popped corn. Following the aroma past a row of shuttered game booths, you find a brightly striped carnival food cart parked beside the main walkway. Unlike the darkened stalls surrounding it, this cart still has power; a quiet battery unit hums beneath the counter, keeping the yellow heat lamps inside the glass popcorn case glowing warm and bright. Right on the stainless-steel serving ledge sits a large, striped paper bucket piled high with fluffy golden kernels, looking completely fresh and set out ready for pickup.";
+	say "     Before reaching out for an easy meal, you pause and scan the surrounding fairgrounds. Nobody is standing behind the cart's serving window, even though the metal scoop still rests inside the glass hopper and the heat lamps haven't begun to scorch the leftover corn. Just as unsettling, there is no sign of the customer who clearly ordered the bucket; a crumpled bill rests tucked under a butter dispenser beside a half-empty soda cup, yet the paved midway stretches out completely empty in both directions. There are no overturned chairs, no spilled kernels, and no suspicious fluids splattered on the ground - both vendor and buyer simply vanished mid-transaction. Your stomach gives a hungry rumble at the rich buttery smell, leaving you to weigh an easy snack against the nagging worry that nothing in this weird carnival comes without a catch.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let FoodCart_Choices be a list of text;
+	add "Taste a kernel and take the bucket of popcorn with you." to FoodCart_Choices;
+	add "Leave the eerie food cart alone and keep walking." to FoodCart_Choices;
+	let FoodCart_Choice be what the player chooses from FoodCart_Choices;
+	if FoodCart_Choice is:
+		-- "Taste a kernel and take the bucket of popcorn with you.":
+			LineBreak;
+			say "     Stepping up to the counter after a final sweep of the nearby booths, you figure a quick test won't hurt. You pluck a single warm, golden kernel from the top of the striped bucket and pop it into your mouth, standing dead still as you brace for any bitter chemical tang, creeping warmth, or sudden shift in your body. Instead, all you get is crisp corn, rich butter, and sea salt - shockingly normal fair food without a single strange aftertaste. A full minute passes without so much as a tingle of nanite trouble, easing the knot in your shoulders. Deciding not to pass up an honest meal in a place like this, you eat a few more handfuls while packing the rest safely away in your bag before heading down the midway.";
+			ItemGain food by 1;
+		-- "Leave the eerie food cart alone and keep walking.":
+			LineBreak;
+			say "     As mouth-watering as the buttered popcorn smells, a humming food cart with both vendor and customer mysteriously missing feels way too much like bait waiting for a careless scavenger. In a city overrun by nanite traps and bizarre transformations, unattended free snacks sitting neatly on a counter set off every survival instinct you have. Pulling your hand back before touching the stainless steel, you swallow down your hunger, leave the mysterious bucket sitting untouched on the counter, and move on down the midway.";
+	now Fair Food Cart is resolved;
 
 Section 4 - Happy silly feeling
 
@@ -60,8 +131,22 @@ ResolveFunction of Happy Silly Feeling is "[ResolveEvent Happy Silly Feeling]".
 Sarea of Happy Silly Feeling is "Fair".
 
 to say ResolveEvent Happy Silly Feeling:
-	say "     Wandering through the cheerful midway of the fair, you hear some squeaking from a nearby area. When you cautiously take a look, you see a group of three different latex animals involved in some kind of strange altercation. The squeaky fox appears to be ducking and squeaking out silly commentary, while the latex cat tries to slap some sense into the fox. Which is amusing enough, but when the large latex tiger starts banging their heads together indiscriminately, you can't help but giggle, at the absurd situation, and the looks on the two beasts smooshed together faces. You pause for a minute, afraid you might have attracted their attention, but the beasts spare you only a glance before they go back to their escalating argument, with more silly gestures and slapstick fighting. You find yourself laughing hilariously at the strange situation playing out in front of you, especially when one of them grabs a pie off one of the nearby food carts, and the food starts flying. Still chuckling, you leave the fight before any of the food can start flying your way, but the smile stays on your face for quite a while afterwards, and you feel much better about yourself.";
-	SanBoost 25;
+	say "     As you wander through the sun-faded midway of the fun fair, loud, rhythmic squeaking echoes from an open plaza between two game tents. Peeking cautiously around the edge of a ticket booth, you spot three living latex creatures locked in an absurd, noisy altercation. A bright orange-and-white latex fox ducks and weaves while letting out frantic, high-pitched squeaks, clearly dodging a sleek black latex cat who is swinging wild, rubbery slaps at his snout. Seconds later, a massive, glossy-striped latex tiger steps between them, grabs both smaller beasts by the scruffs, and starts knocking their skulls together indiscriminately - their rubbery faces squishing flat against each other with loud, comedic thumps.";
+	say "     You freeze behind the booth, muscles tensing at the thought of catching the attention of three infected beasts at once, especially a tiger that size. Hearing your feet shift on the gravel, all three creatures halt mid-scuffle and snap their glossy heads straight toward your hiding spot. For a tense second, the plaza goes completely silent. Then the fox lets out a defiant little chirp, the cat swats him across the ear with a sharp rubbery snap, and the entire trio immediately goes right back to shoving and gesturing wildly at one another, deciding their petty argument matters far more than a bystander.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Silly_Choices be a list of text;
+	add "Relax and watch the ridiculous slapstick play out." to Silly_Choices;
+	add "Keep your guard up and hurry away while they're distracted." to Silly_Choices;
+	let Silly_Choice be what the player chooses from Silly_Choices;
+	if Silly_Choice is:
+		-- "Relax and watch the ridiculous slapstick play out.":
+			LineBreak;
+			say "     Dropping your guard a bit, you lean against the wooden booth and watch the ridiculous spectacle unfold. Without any immediate danger, the sheer absurdity of the Three Stooges routine finally hits you, and a genuine chuckle escapes your throat as the fox yelps and ducks another sweeping paw. Matters escalate into pure slapstick when the flustered cat grabs a leftover pie off a nearby snack cart and smears it straight across the tiger's glossy muzzle. Within seconds, carnival snacks and sticky filling are flying everywhere in a squeaking storm of rubber limbs and muffled snarls. Laughing openly now, you slip back around the corner before any stray pastry comes sailing your way, carrying a wide, lingering grin down the midway, your head feeling remarkably clear.";
+			SanBoost 25;
+		-- "Keep your guard up and hurry away while they're distracted.":
+			LineBreak;
+			say "     You don't find three unpredictable, nanite-warped predators squabbling in the open remotely funny - if anything, the frantic squeaking and wild swinging only make your skin crawl. Even if they are ignoring you for the moment, there is no telling when that massive latex tiger might get bored with his companions and decide to chase something new. Keeping low behind the line of striped booths, you back quietly away down a side walkway and hurry toward the far end of the midway, glancing over your shoulder until the obnoxious squeaks finally fade behind you.";
 	now Happy Silly Feeling is resolved;
 
 Section 5 - Flashing fair lights
@@ -76,8 +161,30 @@ ResolveFunction of Flashing Fair Lights is "[ResolveEvent Flashing Fair Lights]"
 Sarea of Flashing Fair Lights is "Fair".
 
 to say ResolveEvent Flashing Fair Lights:
-	say "     Wandering through the cheerful midway of the fair, you find yourself glancing up only to stop and stare, in the dim twilight lighting the brilliant flashing of the fair lights seems to be absolutely fascinating for a minute. With the strange music of the fair playing in your head, and the lights glittering and flashing in their cheerful pattern, you find yourself falling into a trance, the lights seeming to call out to something inside you. You eventually blink, and tear your gaze away, and stagger onwards, but for some reason your brain is full of images of you staying in the fair, working one of the booths, or being the furry plushie prize for some lucky winner at one of the booths. It is hard to even remember who you are for a bit, and you once more remind yourself just how dangerous this fair is, though it could be a fun place to stay...";
-	SanLoss 20;
+	say "     As you walk along a quiet stretch of the fair's midway, a brilliant flash of light catches your eye from beneath a dark, enclosed booth canopy. Inside the shadowed alcove, a tall ring of carnival bulbs pulses in a crisp, swirling loop of crimson, cobalt, and bright gold, paired with an upbeat mechanical tune humming from hidden speakers. Mounted on the ledge in front of the display sits a single shiny button beneath a cheerful painted sign: 'Press the button when the gold light shines and win a free prize!' Even from several paces back, the spinning pattern has a strangely catchy rhythm that tugs at your attention, inviting you to step into the shade and watch for the gold.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Lights_Choices be a list of text;
+	add "Step up to the button and watch the lights to win a prize." to Lights_Choices;
+	add "Look away immediately and walk past the glowing booth." to Lights_Choices;
+	let Lights_Choice be what the player chooses from Lights_Choices;
+	if Lights_Choice is:
+		-- "Step up to the button and watch the lights to win a prize.":
+			LineBreak;
+			say "     Curious enough to try your luck, you step under the dark canopy, hover a hand over the shiny button, and fix your gaze on the swirling bulbs. As the ring of crimson, cobalt, and gold spins faster and faster, you track the bright gold light around the loop and slap your palm down onto the switch.";
+			let bonus be (( Dexterity of Player minus 10 ) divided by 2);
+			let diceroll be a random number from 1 to 20;
+			say "You roll 1d20([diceroll])+[bonus] = [special-style-1][diceroll + bonus][roman type] vs [special-style-2]12[roman type] (Dexterity Check):[line break]";
+			if diceroll + bonus >= 12:
+				say "     Your timing is only a hair slow - the chasing light halts abruptly on the bright cobalt bulb sitting right beside the gold. A cheerful little chime rings out from the speakers, and a small chute below the counter clatters open, sliding out a wrapped chocolate bar as a consolation prize. Looking at that near-miss, you feel a nagging urge to stick around and try just one more time.";
+				ItemGain food by 1;
+			else:
+				say "     Your timing misses the mark entirely, halting the chasing light on a dull crimson bulb well away from the gold. The hidden speakers let out a mocking, descending 'duh, duh, duuuh' trombone sound while the prize chute stays stubbornly shut. Frustrated at missing such an easy shot, you feel a sudden itch to wait for another round and finally win.";
+			say "     You decide to watch for the gold light to swing back into an easier rhythm, keeping your eyes glued to the mesmerizing ring. One spin blurs smoothly into the next as the tinny carnival melody loops inside your skull, syncing up with the rhythmic flicker until your hand simply stays hovering above the button. Minutes slip by without you realizing it, your mind drifting deeper into a warm, syrupy daze. Vivid daydreams bloom behind your eyes - pictures of you staying in the fair forever, cheerfully running one of the booths, or dangling peacefully as a furry plushie prize waiting for some lucky winner. Realizing with a jolt that you have been staring blankly at the flashing bulbs for far too long, you force yourself to wrench your gaze away and stagger back into the open air before you succumb any deeper. It takes a dizzy moment to remember who you are, and even as you remind yourself how dangerous this place is, a stubborn whisper in the back of your head insists staying could be fun...";
+			SanLoss 25;
+		-- "Look away immediately and walk past the glowing booth.":
+			LineBreak;
+			say "     Knowing better than to stare straight into an obvious trap, you immediately wrench your gaze away from the swirling bulbs and focus on the gravel at your feet. Whatever nanite trickery is powering a 'free prize' machine in an empty carnival is nothing you want any part of. Keeping your eyes angled firmly away from the dark canopy, you pick up your pace and leave the glowing booth and its creepy little tune fading behind you, your head completely clear.";
 	now Flashing Fair Lights is resolved;
 
 Section 6 - Salty taffy

@@ -137,9 +137,198 @@ ResolveFunction of Smashed Boat is "[ResolveEvent Smashed Boat]".
 Sarea of Smashed Boat is "Beach".
 
 to say ResolveEvent Smashed Boat:
-	say "     As you go along the beach, you come across a boat smashed up against some rocks. Seeing no one around, you move closer to investigate. From what you can tell, it looks like whoever was on this boat was trying to flee whatever was going on in the city, having stocked up on supplies, and a chart to the next city down the way. Unfortunately, it doesn't look like they made it that far... but you do decide to take some of their supplies with you, since you doubt they will be needing them anymore wherever or whatever they now are.";
-	ItemGain food by 2;
-	ItemGain water bottle by 1;
+	say "     Walking along the surf-swept shoreline, the rhythmic crash of the waves is accompanied by the hollow groaning of fiberglass under stress. Out a few dozen yards, where the sandbar drops off into deeper water around the rocks, a thirty-foot fiberglass sailboat is wedged onto an outcropping of jagged black rocks. The vessel tilts precariously with every swell, its aluminum mast snapped like a toothpick and dangling into the surf while the waterlogged sail slaps wetly against the hull. Tracing the visible flank of the boat, you spot deep gouges and scrapes scored into the white material from its collision with the reef. Right beside a sharp spur of rock, a splintered breach has punched through the middle of the hull. While most of the tear sits below the waterline, the upper section clears the surface, offering a narrow opening just large enough for someone to duck and squeeze inside.";
+	say "     Pausing at the water's edge, you consider what this broken vessel represents. With the city collapsing into nanite-fueled chaos, taking to the sea was likely the desperate gamble of survivors trying to reach uninfected towns down the coast. Anyone planning a voyage like that would have packed canned rations, fresh water, and who knows what else, making the derelict hull a potential goldmine of supplies. Yet the eerie stillness hanging over the wreck raises immediate questions about safety. There are no bodies on the rocks and no signs of life on deck, leaving you to wonder whether the crew had been lost at sea, fled inland, or been claimed by something far more dangerous. Scavenging the wrecked craft could easily replenish your pack, but crawling into a flooded, half-sunken boat still feels like asking for trouble.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Boat_Initial_Choices be a list of text;
+	add "Try to climb on deck, using the fabric of the sail as handholds." to Boat_Initial_Choices;
+	add "Wade through the shallow water and slip inside through the hole." to Boat_Initial_Choices;
+	add "Swim around it to get a better view first, from all angles." to Boat_Initial_Choices;
+	add "Yeah, you're not going anywhere near that thing. Just keep walking." to Boat_Initial_Choices;
+	let Boat_Initial_Choice be what the player chooses from Boat_Initial_Choices;
+	if Boat_Initial_Choice is:
+		-- "Swim around it to get a better view first, from all angles.":
+			LineBreak;
+			say "     Wading deeper into the cool surf, the sandy bottom drops away beneath your feet, forcing you to swim the remaining distance around the jutting rocks. The new viewing angle reveals disturbing details that were not visible from the beach. The gouges scoring the hull are not random collisions with stone; they form deliberate, parallel tracks that align into the terrifying pattern of massive claws. In several spots along the waterline, heavy talons punched jagged holes straight through the thick fiberglass where the craft was held in a crushing grip. As you round the stern, the most unsettling feature comes into view: a wide, suspiciously rounded hole bored cleanly through the transom, its jagged, inward-punched edges actively weeping thick ropes of white gunk that drift like milky ribbons through the seawater.";
+			say "     As you tread water by the stern, it doesn't take a genius to figure out what happened. Some colossal, truck-sized leviathan must have surfaced behind the fleeing vessel, seized the thirty-foot hull in its claws, and treated the stern like a personal sex toy, pumping an insane amount of cum into the cabin before discarding the wreckage on the reef. A cold chill grips your chest as you imagine the nightmare experienced by anyone trapped inside during that messy violation. Kicking your way back to the shallows, your feet hit solid sand, leaving you on the beach staring back at the quiet, violated wreck.";
+			now Resolution of Smashed Boat is 1; [storing the knowledge of the gunk]
+			say "     [bold type]Knowing what kind of mess stains the interior, how will you proceed?[roman type][line break]";
+			let Boat_Recon_Choices be a list of text;
+			add "Try to climb on deck, using the fabric of the sail as handholds." to Boat_Recon_Choices;
+			add "Wade through the shallow water and slip inside through the hole." to Boat_Recon_Choices;
+			add "Yeah, you're not going anywhere near that thing. Just keep walking." to Boat_Recon_Choices;
+			let Boat_Recon_Choice be what the player chooses from Boat_Recon_Choices;
+			if Boat_Recon_Choice is:
+				-- "Try to climb on deck, using the fabric of the sail as handholds.":
+					LineBreak;
+					Boat_Deck_Path;
+				-- "Wade through the shallow water and slip inside through the hole.":
+					LineBreak;
+					Boat_Side_Path;
+				-- "Yeah, you're not going anywhere near that thing. Just keep walking.":
+					LineBreak;
+					Boat_Immediate_Leave;
+		-- "Try to climb on deck, using the fabric of the sail as handholds.":
+			LineBreak;
+			Boat_Deck_Path;
+		-- "Wade through the shallow water and slip inside through the hole.":
+			LineBreak;
+			Boat_Side_Path;
+		-- "Yeah, you're not going anywhere near that thing. Just keep walking.":
+			LineBreak;
+			Boat_Immediate_Leave;
+
+to Boat_Deck_Path:
+	say "     Wading through the knee-deep shallows, you approach the port side of the stranded cruiser to inspect the steep, smooth fiberglass. The deck sits several feet above the water at an awkward tilt, offering no ladder or obvious footholds. Your only viable path up is the fallen mast and the heavy canvas sail draped over the lifelines. The thick canvas is soaked with seawater and heavy with tangled rigging, but if you can maintain your grip and find traction on the wet gunwale, you should be able to haul yourself aboard.";
+	let bonus be (( Dexterity of Player minus 10 ) divided by 2);
+	let diceroll be a random number from 1 to 20;
+	say "You roll 1d20([diceroll])+[bonus] = [special-style-1][diceroll + bonus][roman type] vs [special-style-2]12[roman type] (Dexterity Check):[line break]";
+	if diceroll + bonus >= 12:
+		LineBreak;
+		Boat_Deck_Success_Path;
+	else:
+		LineBreak;
+		Boat_Deck_Fail_Path;
+
+to Boat_Deck_Repeat_Path:
+	say "     Ignoring the salt stinging the fresh scrapes along your ribs and arms, you step back up to the steep port flank of the stranded sailboat. You already know how slick the tilted fiberglass is, and the barnacle-studded rocks sit right behind your heels if you slip a second time. After a steadying breath, you wind your hands tighter into the soggy canvas sail and tangled lines hanging over the lifelines. This time, you watch the wet gunwale closely, bracing for a solid foothold as you haul your bruised weight upward.";
+	let bonus be (( Dexterity of Player minus 10 ) divided by 2);
+	let diceroll be a random number from 1 to 20;
+	say "You roll 1d20([diceroll])+[bonus] = [special-style-1][diceroll + bonus][roman type] vs [special-style-2]12[roman type] (Dexterity Check):[line break]";
+	if diceroll + bonus >= 12:
+		LineBreak;
+		Boat_Deck_Success_Path;
+	else:
+		LineBreak;
+		Boat_Deck_Fail_Path;
+
+to Boat_Deck_Fail_Path:
+	say "     Grabbing two fistfuls of the heavy canvas, you attempt to haul your weight up the tilted hull, but your feet slip on the slick side. The waterlogged sail pulls free from your fingers as you lose your grip, pitching backward into the churning surf. You crash heavily against the jagged, barnacle-encrusted rocks flanking the hull before splashing into the knee-deep water. Sharp stone tears at your skin, leaving burning scrapes and stinging bruises along your ribs and arms as salt water bites into the shallow cuts.";
+	PlayerWounded 10;
+	say "     Catching your breath in the shallows, you rub your scraped ribs and look back up at the stranded sailboat.";
+	say "     [bold type]What do you want to do now?[roman type][line break]";
+	let Deck_Retry_Choices be a list of text;
+	if HP of Player >= 20:
+		add "Shake off the pain and try climbing the sail again." to Deck_Retry_Choices;
+	add "Wade through the shallow water and slip inside through the hole." to Deck_Retry_Choices;
+	add "Yeah, you're not going anywhere near that thing. Just keep walking." to Deck_Retry_Choices;
+	let Deck_Retry_Choice be what the player chooses from Deck_Retry_Choices;
+	if Deck_Retry_Choice is:
+		-- "Shake off the pain and try climbing the sail again.":
+			LineBreak;
+			Boat_Deck_Repeat_Path;
+		-- "Wade through the shallow water and slip inside through the hole.":
+			LineBreak;
+			Boat_Side_Path;
+		-- "Yeah, you're not going anywhere near that thing. Just keep walking.":
+			LineBreak;
+			Boat_Immediate_Leave;
+
+to Boat_Deck_Success_Path:
+	say "     Finding solid handholds in the heavy dacron folds, you pull yourself up over the lifelines and roll onto the canted fiberglass deck. The cockpit is remarkably clean, swept by sea breeze and salt spray, with the helm and benches thankfully undisturbed. Opening a pair of molded storage lockers under the cockpit seating, your search pays off immediately: tucked inside one of them is a sturdy orange life jacket, alongside a small insulated cooler holding three sealed bottles of dark TodtGrains Beer.";
+	ItemGain life jacket by 1;
+	ItemGain TodtGrains Beer by 3;
+	say "     Securing the bottles into your pack, you turn toward the companionway hatch leading down into the salon. The sliding fiberglass door appears intact from the outside, though it sits wedged firmly in its tracks, likely wedged when the boat grounded hard on the rocks. The small, smoked acrylic window set into the hatch is strangely milky and opaque, offering no view into the dark interior below[if Resolution of Smashed Boat is 1]. Remembering the thick mess oozing from the ruined stern, you wonder if you really want to see the interior from close up[end if].";
+	say "     [bold type]Do you want to try forcing the jammed hatch open, or take your beer and leave?[roman type][line break]";
+	let Hatch_Choices be a list of text;
+	add "Brace yourself and force the jammed hatch open." to Hatch_Choices;
+	add "Take your loot, climb down to the rocks, and leave." to Hatch_Choices;
+	let Hatch_Choice be what the player chooses from Hatch_Choices;
+	if Hatch_Choice is:
+		-- "Brace yourself and force the jammed hatch open.":
+			LineBreak;
+			let bonus be (( Strength of Player minus 10 ) divided by 2);
+			let diceroll be a random number from 1 to 20;
+			say "You roll 1d20([diceroll])+[bonus] = [special-style-1][diceroll + bonus][roman type] vs [special-style-2]12[roman type] (Strength Check):[line break]";
+			if diceroll + bonus >= 12:
+				if Resolution of Smashed Boat is 0:
+					say "     Bracing against the cockpit coaming, you haul on the hatch handle with everything you have. With a loud, tearing crunch, the door breaks free and slides open. It wasn't warped fiberglass holding it fast; the entire inside of the door is plastered in a thick, rubbery crust of dried white discharge that had glued it shut, and the milky window is completely caked from within. A heavy, pungent blast of stale musk hits you straight in the face, making your stomach turn the instant you recognize the smell. Looking down into the dim salon, you find the cabin flooded waist-deep in an oddly warm, sludgy mix of cum and seawater, with dried splatters coating the ceiling and upper cabinets.";
+					say "     Trying to figure out how a thirty-foot cabin ended up half-full of cum, you lean over the threshold and peer toward the back of the boat beneath the cockpit. Punched clean through the aft bulkhead and outer stern is a wide, round hole just above the waterline, its busted fiberglass edges bent inward and smeared with thick white slime. It doesn't take much imagination to put two and two together: some colossal, truck-sized creature must have seized this boat out at sea and literally fucked the cabin full through the stern before dumping it on the reef. Across the flooded salon, a sealed marine food crate sits untouched on a raised galley counter, though reaching it means dropping down into the mess below.";
+					now Resolution of Smashed Boat is 1; [knows the mess inside]
+				else:
+					say "     Bracing against the cockpit coaming, you haul on the hatch handle with everything you have. With a loud, tearing crunch, the door breaks free and slides open, immediately explaining why the window looked so milky. The entire inside panel is plastered in a thick, rubbery crust of dried white discharge that had glued the track shut, and a heavy, stale reek of cum and saltwater hits you straight in the face. Looking down into the dim salon, you find the floor flooded waist-deep in an oddly warm, sludgy soup sloshing in through the busted stern, while dried splatters coat the ceiling and upper cabinets.";
+					say "     Staring down into the cramped quarters, it is all too easy to picture what anyone hiding below deck went through when that monster grabbed the boat. One second they were huddled in the dark behind a locked hatch, and the next, the stern caved inward and gallons of hot, thick cum came blasting straight across the room, coating everything in sight and flooding the floor around them. Whether they got overwhelmed right there in the cabin or somehow scrambled clear once the beast left, nobody walked away from that clean. Across the flooded salon, a sealed marine food crate sits untouched on a raised galley counter, though grabbing it means dropping straight down into the mess.";
+				Boat_Cabin_Dilemma_Deck;
+			else:
+				LineBreak;
+				say "     You haul and wrench against the handle with all your weight, but whatever is holding the door from the inside refuses to budge. The hatch remains stubbornly jammed in place. Deciding not to waste any more energy or risk making excessive noise on the open deck, you climb back down the sail into the surf with your bottles in hand.";
+				Boat_Explored_Leave;
+		-- "Take your loot, climb down to the rocks, and leave.":
+			LineBreak;
+			Boat_Explored_Leave;
+
+to Boat_Cabin_Dilemma_Deck:
+	say "     [bold type]What do you do?[roman type][line break]";
+	let Cabin_Deck_Choices be a list of text;
+	add "Lower yourself into the sludgy cabin to reach the storage crate." to Cabin_Deck_Choices;
+	add "Close the hatch and leave with just your deck loot." to Cabin_Deck_Choices;
+	let Cabin_Deck_Choice be what the player chooses from Cabin_Deck_Choices;
+	if Cabin_Deck_Choice is:
+		-- "Lower yourself into the sludgy cabin to reach the storage crate.":
+			LineBreak;
+			say "     Bracing your arms against the coaming, you lower yourself through the open hatch, dropping into the murky, sludgy flood below. The water in here is thick and oddly warm, sloshing against your waist as you find uncertain footing on the submerged cabin floor. Contact with the concentrated slurry sends a feverish tingle through your legs as the nanites soak in.";
+			MultiInfect "Feral Sea Dragon" repeats 2;
+			Boat_Crate_Scavenge;
+		-- "Close the hatch and leave with just your deck loot.":
+			LineBreak;
+			say "     Looking down at the revolting soup filling the living quarters, you decide that no amount of canned food is worth wading through that mess. You slide the heavy hatch shut as best you can and carefully climb back down the canvas sail into the shallow surf.";
+			Boat_Explored_Leave;
+
+to Boat_Side_Path:
+	say "     Wading out along the deeper flank of the sailboat, the cool ocean surf deepens until it reaches your chest. Sizing up the fractured gap at the waterline, you draw a breath, duck just low enough to clear the jagged upper edge, and slip inside the hull. Straightening up with your head and shoulders inside the boat's interior, you get an immediate, revolting look at what is waiting in here. The air is thick and muggy, while curdled blobs and floating ribbons of milky-white gunk drift lazily on the water right past your chin and cheeks. Standing in the dim, enclosed swell, there is no doubt that plenty of the viscous slime has already brushed against your exposed skin.";
+	Infect "Feral Sea Dragon";
+	say "     Glancing around the dim cabin, you see just how bad the mess really is. Overhead, the ceiling and upper bulkheads are coated in thick, crusty layers of dried white residue, while the lower half of the salon sloshes as a murky slurry, kept liquid by the seawater splashing inside. [if Resolution of Smashed Boat is 0]Looking toward the stern, you can finally see what caused this nightmare[else]Looking toward the stern, you see the cause of the would-be escapees['] nightmare[end if]: a gaping, perfectly circular hole punched clean through the back of the boat from the outside, its smoothed edges coated in heavy discharge where some colossal creature violated the vessel. Across the mess, resting on a raised galley counter safely above the sludgy waterline, sits a large, sealed plastic storage crate - tempting, but separated from you by several yards of foul milky gunk.";
+	now Resolution of Smashed Boat is 1; [knows the mess inside]
+	say "     [bold type]What do you do?[roman type][line break]";
+	let Cabin_Side_Choices be a list of text;
+	add "Haul yourself fully inside the flooded cabin to reach the storage crate." to Cabin_Side_Choices;
+	add "Duck back through the hole and retreat to the beach." to Cabin_Side_Choices;
+	let Cabin_Side_Choice be what the player chooses from Cabin_Side_Choices;
+	if Cabin_Side_Choice is:
+		-- "Haul yourself fully inside the flooded cabin to reach the storage crate.":
+			LineBreak;
+			say "     Bracing your palms against the jagged fiberglass edges of the breach, you duck slightly to squeeze the rest of yourself through the gap and into the flooded cabin. Finding solid footing on the submerged floorboards, you wade deeper into the dim interior. Away from the cool surf washing through the hull, the liquid turns into a thick, oddly warm slurry that sloshes heavily against your midsection, the concentrated fluid coating your skin in an uncomfortably slick layer.";
+			MultiInfect "Feral Sea Dragon" repeats 2;
+			Boat_Crate_Scavenge;
+		-- "Duck back through the hole and retreat to the beach.":
+			LineBreak;
+			say "     Deciding that you have already pressed your luck enough by simply poking your head inside, you push away from the jagged fiberglass, submerging beneath the surface to slip back out into the clean ocean surf.";
+			Boat_Explored_Leave;
+
+to Boat_Crate_Scavenge:
+	let bonus be (( Dexterity of Player minus 10 ) divided by 2);
+	let diceroll be a random number from 1 to 20;
+	say "You roll 1d20([diceroll])+[bonus] = [special-style-1][diceroll + bonus][roman type] vs [special-style-2]12[roman type] (Dexterity Check):[line break]";
+	if diceroll + bonus >= 12:
+		LineBreak;
+		say "     Your footing slips over the slimy, submerged floorboards, but you manage to throw an arm out against a teak bulkhead, catching your balance and keeping your head safely above the stagnant muck.";
+	else:
+		LineBreak;
+		say "     Your feet slide out from under you on the slick, gunk-covered floorboards. You plunge headfirst into the sludgy slurry with a loud splash, sputtering as the viscous, musky fluid coats your face, neck, and shoulders. You scramble frantically back to your feet, coughing and wiping the foul sludge from your eyes as the heavy exposure makes your skin tingle with an intense, invasive warmth.";
+		MultiInfect "Feral Sea Dragon" repeats 2;
+	say "     Reaching the raised galley counter, you pop the heavy yellow latches on the marine storage box. The rubber gasket did its job, keeping the interior pristine and bone-dry. Working quickly, you scoop out four sealed ration packs and three bottles of fresh water, stowing them securely into your pack without letting a single drop of the surrounding grime contaminate the haul.";
+	ItemGain food by 4;
+	ItemGain water bottle by 3;
+	WaitLineBreak;
+	say "     Deciding on the easiest way out of this mess, you wade over to the torn breach in the side of the hull, duck low through the jagged opening, and slide smoothly out into the surf, letting the cool ocean wash the worst of the gunk from your body.";
+	Boat_Explored_Leave;
+
+to Boat_Immediate_Leave:
+	if Resolution of Smashed Boat is 1:
+		say "     Having seen the massive claw marks and the oozing breach in the stern for yourself, you decide you have pushed your luck far enough here. Whatever colossal beast turned this boat into a makeshift sex toy might still be lurking out in the deeper water, and no amount of scavenged supplies is worth running into it. Shaking your head, you make your way back onto the dry sand and leave the violated wreck behind.";
+		now Resolution of Smashed Boat is 99; [saw the outside/stern, avoided the inside]
+	else:
+		say "     Deciding that messing with an abandoned wreck during the nanite apocalypse is just asking for trouble, you turn away from the stranded sailboat and head back down the sandy beach to continue on your way.";
+		now Resolution of Smashed Boat is 100; [never saw the inside or stern, avoided]
+	now Smashed Boat is resolved;
+
+to Boat_Explored_Leave:
+	say "     Splashing your way back onto the dry sand, you take a moment to look back at the broken sailboat groaning against the reef. The shattered mast and flapping canvas look desolate against the shoreline, and you cannot help but wonder what ultimately became of the people who originally stocked that vessel, hoping to escape the city's madness only to [if Resolution of Smashed Boat is 1]run straight into an apex predator[else]have their escape end in a wreck on the beach[end if].";
+	if Resolution of Smashed Boat is 1:
+		now Resolution of Smashed Boat is 2; [resolved, knows what was inside]
+	else:
+		now Resolution of Smashed Boat is 3; [resolved, never saw the inside]
 	now Smashed Boat is resolved;
 
 Section 6 - Dragon voyeurism
@@ -211,7 +400,21 @@ ResolveFunction of Plundered Boat is "[ResolveEvent Plundered Boat]".
 Sarea of Plundered Boat is "Beach".
 
 to say ResolveEvent Plundered Boat:
-	say "     Walking along the beach, you come across a half sunk boat sticking out of the water, curiosity getting the best of you, you wade over to inspect the boat. Hauling yourself aboard you immediately note signs of a struggle, it looks like several people tried to put up some kind of fight here, but there are no signs of either the winners or the losers. Moving around the boat, you note that someone appears to have already plundered the boat and taken anything of value, although you do find a bit of ripped cloth that looks like it might be from some sort of bandana, the black cloth appears to have the skull and bones of a pirate logo printed on it, although the skulls teeth are pointed and shark-like. Shrugging and unable to find anything of use, you wade back to the beach and continue on your way.";
+	say "     Walking along the beach, you spot the bow of a twenty-foot fiberglass motorboat sticking up out of the shallow surf a short distance from the tide line. Grounded on a sandbank and tilted heavily to one side, the open-hull runabout has no cabin or below-decks, leaving its battered console and seating exposed to the open air. Something about the listing wreck catches your eye and you can't help but feel curious if there might be anything worthwhile left inside it.";
+	WaitLineBreak;
+	say "     [bold type]What do you want to do?[roman type][line break]";
+	let Plundered_Choices be a list of text;
+	add "Wade out and haul yourself aboard to inspect the boat." to Plundered_Choices;
+	add "Ignore the swamped wreck and keep walking." to Plundered_Choices;
+	let Plundered_Choice be what the player chooses from Plundered_Choices;
+	if Plundered_Choice is:
+		-- "Wade out and haul yourself aboard to inspect the boat.":
+			LineBreak;
+			say "     Wading through the cool surf, you reach the tilted hull and haul yourself up onto the open deck. Even at a glance, it is obvious a brutal scuffle broke out inside the cramped twenty-foot boat before it went under. Deep scrapes mar the interior fiberglass, vinyl seat cushions lie slashed and gutted with foam spilling out, and the metal steering wheel sits badly bent and dented at the helm, as though someone was slammed forcefully against the console. Across the remaining bench seats, a heavy scatter of cum streaks the vinyl - clearly someone had a rough time out here, though it is easy enough to step around.";
+			say "     Picking your way carefully over the soaked deck, you check the rest of the vessel for anything useful. Every under-seat storage compartment, glovebox, and built-in cooler has been violently ripped open and cleaned out down to the bare plastic, leaving nothing of value behind. Tucked into the corner near the dented helm, however, a scrap of torn black cloth snagged on a bent hinge catches your eye. Pulling it free, you examine what looks like a piece of a ruined bandana printed with a classic pirate skull-and-crossbones - except the skull is rendered with rows of sharp, pointed, shark-like teeth. Tossing the weird scrap aside, you climb back over the gunwale and wade to the beach to continue on your way.";
+		-- "Ignore the swamped wreck and keep walking.":
+			LineBreak;
+			say "     Taking one look at the half-submerged open hull, you decide that getting soaked just to pick through a swamped twenty-footer is a waste of time. Turning back toward the dry sand, you leave the tilted wreck behind and continue on your way.";
 	now Plundered Boat is resolved;
 
 Section 9 - Tainted yacht
@@ -229,18 +432,47 @@ when play begins:
 	add Tainted Yacht to BadSpots of FurryList;
 
 to say ResolveEvent Tainted Yacht:
-	say "     While moving along the nearly deserted coast, you spot a small, sixty foot yacht anchored nearby. You think with a bit of effort you might be able to swim out to the anchored boat. Do you try?";
-	if Player consents:
-		fight;
-		say "     Making it to the ship at last, you tiredly haul yourself aboard, only to stare around you in shock. The deck is a slippery mess of fluid, and champagne glasses and bits of clothing lie scattered around the deck forlornly. Looking around inside carefully, you find the ship seems deserted, at least the front cabin is, you look around to try to figure out what happened here, and spot a few small journal entries in the log. Skimming the log you begin to understand what happened. While apparently the owners of this yacht were intending to wait out the infection in style with a close group of friends, one of the people they let on the boat must have been infected already and not shown it yet. Soon after they set up anchor for their nightly party, the orgy must have started, spreading the conversion throughout the small enclosed ship like a wildfire.";
-		say "     Searching the ship further could be dangerous, as not all of the creatures may have abandoned ship fully, still you decide to check to see if the boat still runs. Unfortunately something seems to have flooded the engines, rendering them currently inoperable, moving forward to open the hatchway leading to the engines, you are overcome with the strong scent of musk and sex, making your skin twitch with the first signs of impending change. Quickly slamming the door shut you realize that an orgy seems to have taken place near the engine room, and whatever the engine is flooded with, trying to clean it out would most likely result in you turning into whatever creature these people became. Quickly abandoning that idea, you go check the food supplies only to find that they like everything else on the ship, are tainted with the results of the boats occupants long orgy. Sighing, you go about gathering up some of the least tainted of the water supplies before heading back to shore, only slightly changed by your experience.";
-		ItemGain dirty water by 2;
-		MultiInfect "Gator Herm" repeats 2;
-		now Resolution of Tainted Yacht is 1; [got in the yacht]
-	else:
-		LineBreak;
-		say "     Deciding some things are best left alone, you continue your nice walk along the sands.";
-		now Resolution of Tainted Yacht is 99; [disinterest]
+	say "     Moving along the nearly deserted coastline, your eyes catch the sleek silhouette of a sixty-foot yacht anchored calmly just beyond the breaking surf. Rocking gently with the tide, the white luxury craft shows no obvious signs of hull damage or struggle from shore. A stainless-steel boarding ladder still hangs down into the water along its starboard flank, making the swim out entirely manageable if you want a closer look.";
+	WaitLineBreak;
+	say " [bold type]What do you want to do?[roman type][line break]";
+	let Yacht_Choices be a list of text;
+	add "Swim out to the yacht and climb aboard." to Yacht_Choices;
+	add "Leave the anchored yacht alone and keep walking." to Yacht_Choices;
+	let Yacht_Choice be what the player chooses from Yacht_Choices;
+	if Yacht_Choice is:
+		-- "Swim out to the yacht and climb aboard.":
+			LineBreak;
+			say "     Striking out through the cool surf, you reach the yacht's flank and haul yourself up the stainless-steel boarding ladder. Stepping onto the teak aft deck, you find the scattered remnants of an abruptly derailed party. Overturned champagne flutes, crumpled swimsuits, torn shorts, and tangled silk scraps litter the damp sun loungers, accompanied by wide, drying smears of slick fluid across the cushions and fiberglass. Near the stern rail, the heavy metal cap to the yacht's freshwater reserve tank lies unscrewed and kicked aside, thick splatters of cloudy discharge coating its rim and trailing straight down into the open intake pipe.";
+			say "     Sliding open the glass salon door, you step inside the spacious main cabin, greeted by the lingering scent of stale champagne and heavy animalistic musk. Pinned to a corkboard beside the navigation station, a cluster of bright Polaroids shows a smiling group of five friends clinking glasses on deck before setting sail. Across the dining table, a spiral notebook and laminated coastal charts sit spread out, filled with cheerful itinerary notes for a weekend getaway - harbor reservations, dinner plans, and tips on where to best see whales and seals.";
+			WaitLineBreak;
+			say "     Just down a short companionway toward the aft berths, a half-lit restroom draws your attention - its solid wood door smashed clean off its top hinge and splintered inward from the outside. Scattered across the threshold and clinging to the damp tile inside are dozens of thick, dark-green alligator scales, alongside deep claw gouges in the doorframe and dried streaks of cum across the counter. Lying in a wet corner beside the toilet is a crumpled, water-damaged sheet of notepad paper covered in shaky, smeared ink. The frantic final message from someone named Hannah recounts how Derek suddenly shifted mid-evening and mounted Tessa right on the salon sofa, sparking a chaotic frenzy outside while Hannah bolted herself in the bathroom, listening to the guttural growls, heavy thuds, and wet slapping sounds while praying they would forget about her and just go away. The shattered door leaves little doubt how her vigil ended.";
+			say "     With everything that was in the galley either consumed, spoiled or inedible, all that remains are several empty, uncapped bottles rolling across the counter. Turning the brass faucet above the sink draws a steady stream from the boat's main reserve tank - the water runs faintly cloudy, carrying a subtle, iridescent sheen and an unnatural warmth from whatever dripped down the open deck fill. With no other usable rations left anywhere aboard, that compromised tap is the only supply remaining.";
+			WaitLineBreak;
+			say "     [bold type]What do you want to do?[roman type][line break]";
+			let Yacht_Loot_Choices be a list of text;
+			add "Collect the open bottles and fill them from the yacht's tainted water tank." to Yacht_Loot_Choices;
+			add "Drink your fill of the water, then collect the open bottles and fill them from the yacht's tainted water tank." to Yacht_Loot_Choices;
+			add "Leave the bottles behind, climb back down the ladder, and swim to shore." to Yacht_Loot_Choices;
+			let Yacht_Loot_Choice be what the player chooses from Yacht_Loot_Choices;
+			if Yacht_Loot_Choice is:
+				-- "Collect the open bottles and fill them from the yacht's tainted water tank.":
+					LineBreak;
+					say "     Gathering the two open bottles that you can find the caps for from the counter, you hold them under the cloudy stream from the galley faucet until both are filled to the brim with the questionable water. After capping them securely and stowing them in your pack, you head back out to the aft deck, climb down the stainless-steel ladder, and swim smoothly through the cool surf back to shore.";
+					ItemGain dirty water by 2;
+				-- "Drink your fill of the water, then collect the open bottles and fill them from the yacht's tainted water tank.":
+					LineBreak;
+					say "     Grabbing one of the capless bottles from the counter, you fill it under the brass faucet and drink deeply, refilling it again and again until your thirst is completely quenched. The cloudy water goes down smooth and oddly warm, though it leaves a lingering, slimy, sticky film clinging across your tongue and the roof of your mouth. Once you have had your fill, you gather the two open bottles that still have matching caps nearby and hold them under the steady stream until both are filled to the brim. After twisting the caps tight and stowing them securely in your pack, you head back out to the aft deck, climb down the stainless-steel ladder, and swim smoothly through the cool surf back to shore.";
+					ThirstReset;
+					MultiInfect "Gator Herm" repeats 2;
+					ItemGain dirty water by 2;
+				-- "Leave the bottles behind, climb back down the ladder, and swim to shore.":
+					LineBreak;
+					say "     Leaving the open bottles and the cloudy tap untouched, you make your way back out to the aft deck, climb down the boarding ladder, and swim smoothly through the cool surf back to shore.";
+				now Resolution of Tainted Yacht is 1; [boarded and explored the yacht]
+		-- "Leave the anchored yacht alone and keep walking.":
+			LineBreak;
+			say "     Deciding to pass on swimming out to a silent offshore vessel, you keep your feet on the dry sand and continue your walk down the nearly deserted coast.";
+			now Resolution of Tainted Yacht is 99; [disinterest]
 	now Tainted Yacht is resolved;
 
 Section 10 - Strange castle

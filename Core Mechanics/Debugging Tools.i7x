@@ -1190,4 +1190,32 @@ carry out Testaction1:
 	say "Master Cap: [Master].";
 	say "master noncap: [master]";
 
+Chapter 5 - Bugfix COMMANDS
+
+ResetUpdatedEvents is an action applying to nothing.
+understand "ResetUpdatedEvents" as ResetUpdatedEvents.
+understand "resetupdatedevents" as ResetUpdatedEvents.
+
+carry out ResetUpdatedEvents:
+	now Floating Balloons is not resolved;
+	now resolution of Floating Balloons is 0;
+	now Sealed Wing is not resolved;
+	now resolution of Sealed Wing is 0;
+	now Game Crazy is not resolved;
+	now resolution of Game Crazy is 0;
+	now Fair Food Cart is not resolved;
+	now resolution of Fair Food Cart is 0;
+	now Happy Silly Feeling is not resolved;
+	now resolution of Happy Silly Feeling is 0;
+	now Flashing Fair Lights is not resolved;
+	now resolution of Flashing Fair Lights is 0;
+	now Plundered Boat is not resolved;
+	now resolution of Plundered Boat is 0;
+	now Smashed Boat is not resolved;
+	now resolution of Smashed Boat is 0;
+	now Tainted Yacht is not resolved;
+	now resolution of Tainted Yacht is 0;
+	say "Events: Floating Balloons (Fair), Sealed Wing (Museum), Game Crazy (Fair), Fair Food Cart (Fair), Happy Silly Feeling (Fair), Flashing Fair Lights (Fair), Plundered Boat (Beach), Smashed Boat (Beach), Tainted Yacht  (Beach) have been unresolved.";
+
+
 Debugging Tools ends here.
