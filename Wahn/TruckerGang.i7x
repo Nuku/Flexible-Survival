@@ -45,6 +45,7 @@ Trucker Gang Members	"Trucker Gang Members"
 
 Trucker Gang Members is a man.
 Trucker Gang Members is in Trucker Gang's Alley.
+understand "Jerry" as Trucker Gang Members.
 ScaleValue of Trucker Gang Members is 3. [human sized]
 SleepRhythm of Trucker Gang Members is 0. [0 - awake at all times, 1 - day active, 2 - night active]
 OralVirgin of Trucker Gang Members is false.
